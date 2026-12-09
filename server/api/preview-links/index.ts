@@ -24,7 +24,7 @@ type WebPreviewsResponse = {
  * This API route implements the Previews webhook required for the "Web
  * Previews" plugin:
  *
- * https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews#the-previews-webhook
+ * https://www.datocms.com/plugins/i/datocms-plugin-web-previews#the-previews-webhook
  */
 
 export default eventHandler(async (event) => {

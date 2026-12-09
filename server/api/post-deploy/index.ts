@@ -4,7 +4,7 @@ import { ensureHttpMethods, handleUnexpectedError } from '~/lib/api/utils';
 /**
  * Install and configure the "Web Previews" plugin
  *
- * https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews
+ * https://www.datocms.com/plugins/i/datocms-plugin-web-previews
  */
 async function installWebPreviewsPlugin(client: Client, baseUrl: string) {
   const config = useRuntimeConfig();
@@ -37,7 +37,7 @@ async function installWebPreviewsPlugin(client: Client, baseUrl: string) {
 /**
  * Install and configure the "SEO/Readability Analysis" plugin
  *
- * https://www.datocms.com/marketplace/plugins/i/datocms-plugin-seo-readability-analysis
+ * https://www.datocms.com/plugins/i/datocms-plugin-seo-readability-analysis
  */
 async function installSEOAnalysisPlugin(client: Client, baseUrl: string) {
   const config = useRuntimeConfig();

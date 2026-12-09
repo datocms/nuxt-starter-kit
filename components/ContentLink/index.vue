@@ -30,7 +30,7 @@ import { ContentLink } from 'vue-datocms';
  * you can use the `useContentLink` composable from `vue-datocms`, which provides
  * lower-level control over the content link controller.
  *
- * @see https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews
+ * @see https://www.datocms.com/plugins/i/datocms-plugin-web-previews
  */
 
 const router = useRouter();
