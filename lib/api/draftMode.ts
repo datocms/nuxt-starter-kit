@@ -3,15 +3,12 @@ import jwt, { type JwtPayload } from 'jsonwebtoken';
 import type { CookieSerializeOptions } from 'cookie-es';
 
 /**
- * Generates a JSON Web Token containing a DatoCMS token capable of
- * making requests to the DatoCMS Content Delivery API in Draft Mode.
+ * Generates a JSON Web Token (JWT) that is used as a signed cookie for entering
+ * Draft Mode. The browser can read the cookie, so do not put secrets in it.
  */
 function jwtToken() {
   const config = useRuntimeConfig();
-  return jwt.sign(
-    { datocmsDraftContentCdaToken: config.datocmsDraftContentCdaToken },
-    config.signedCookieJwtSecret,
-  );
+  return jwt.sign({ enabled: true }, config.signedCookieJwtSecret);
 }
 
 const DRAFT_MODE_SERIALIZE_OPTIONS: CookieSerializeOptions = {
@@ -54,7 +51,7 @@ export function isDraftModeEnabled(event: H3Event<EventHandlerRequest>) {
   try {
     const payload = jwt.verify(cookie, config.signedCookieJwtSecret) as JwtPayload;
 
-    return payload.enabled;
+    return payload.enabled === true;
   } catch (e) {
     return false;
   }

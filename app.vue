@@ -15,7 +15,7 @@
     2. Inside Web Previews plugin Visual mode: Click content to instantly edit in the side panel
 
     Only rendered in draft mode since the required stega-encoded metadata
-    is only included in draft content responses (see useQuery.ts).
+    is only included in draft content responses (see lib/api/graphqlRequest.ts).
   -->
   <ClientOnly>
     <ContentLink v-if="draftMode" />

@@ -85,7 +85,7 @@ export default eventHandler(async (event) => {
     const client = buildClient({ apiToken: body.datocmsApiToken });
     const baseUrl = body.frontendUrl as string;
 
-    if (!(await ensureSameProject(client, useRuntimeConfig().datocmsCmaToken))) {
+    if (!(await ensureSameProject(client, useRuntimeConfig().datocmsReadonlyApiToken))) {
       throw createError({ message: 'Invalid token', status: 401 });
     }
 
