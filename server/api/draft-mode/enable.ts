@@ -2,8 +2,8 @@ import { enableDraftMode } from '~/lib/api/draftMode';
 import { ensureHttpMethods, isSafeRedirectUrl } from '~/lib/api/utils';
 
 /*
- * This API route enables Draft Mode. If the token is correct, it writes the API
- * Token into a signed cookie that allows access to DatoCMS draft content.
+ * This API route enables Draft Mode. If the token in the URL is correct, it
+ * writes the signed cookie that gives access to draft content.
  */
 export default eventHandler(async (event) => {
   ensureHttpMethods(event, 'GET');

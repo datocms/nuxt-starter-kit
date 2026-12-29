@@ -63,7 +63,7 @@ export default eventHandler(async (event) => {
     }
 
     const client = buildClient({
-      apiToken: config.datocmsCmaToken,
+      apiToken: config.datocmsReadonlyApiToken,
       environment: sandboxEnvironmentId,
     });
 

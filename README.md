@@ -50,11 +50,7 @@ cp .env.local.example .env.local
 
 In your DatoCMS' project, go to the **Settings** menu at the top and click **API tokens**.
 
-Copy the values of the following tokens into the specified environment variable:
-
-- `NUXT_PUBLIC_DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN`: CDA Only (Published)
-- `NUXT_DATOCMS_DRAFT_CONTENT_CDA_TOKEN`: CDA Only (Draft)
-- `NUXT_DATOCMS_CMA_TOKEN`: CMA Only (Read)
+Copy the value of the **Content read-only** token into the `NUXT_DATOCMS_READONLY_API_TOKEN` variable.
 
 Then set the following additional variable:
 
@@ -75,6 +71,17 @@ npm run dev
 ```
 
 Your website should be up and running on [http://localhost:3000](http://localhost:3000)!
+
+## The API token
+
+The project uses a single DatoCMS API token, `NUXT_DATOCMS_READONLY_API_TOKEN`. It reads published content, drafts, and the Content Management API, so it stays on the server and never reaches a browser.
+
+The browser reads content through two routes of this project, which add the token:
+
+- [`/api/content`](server/api/content/index.ts) executes a GraphQL query. [`useQuery()`](composables/useQuery.ts) calls it.
+- [`/api/realtime-subscriptions`](server/api/realtime-subscriptions.post.ts) returns the URL of a channel for [real-time updates](https://www.datocms.com/docs/real-time-updates-api/api-reference).
+
+Both routes are public and accept any query, so anyone can use them to read the published content of your project. They return drafts only to people in Draft Mode.
 
 ## Click-to-edit overlays
 
@@ -164,7 +171,7 @@ preview should render, and the starter's click-to-edit interaction should work.
 
 The implementation consists of three parts:
 
-1. **Data fetching** (`composables/useQuery.ts:75`): When fetching draft content, the `contentLink: 'v1'` option embeds stega-encoded metadata into text fields
+1. **Data fetching** (`lib/api/graphqlRequest.ts`): When fetching draft content, the `contentLink: 'v1'` option embeds stega-encoded metadata into text fields
 2. **ContentLink component** (`components/ContentLink/index.vue`): Creates interactive overlays and handles the Web Previews plugin integration
 3. **Layout integration** (`app.vue:21`): The ContentLink component is rendered only in draft mode
 
@@ -194,9 +201,9 @@ const { data: publishedItem } = await client.items.rawFind<AnyModel>(item.id, {
 
 Some details worth knowing:
 
-- The request uses the `NUXT_DATOCMS_CMA_TOKEN` token (CMA Only (Read)) and the environment the plugin is running in (`environmentId`), so it works in sandbox environments too.
+- The request uses the `NUXT_DATOCMS_READONLY_API_TOKEN` token and the environment the plugin is running in (`environmentId`), so it works in sandbox environments too.
 - `draft` and `published` records don't trigger it: either there's no published version, or it matches the current one.
-- If the request fails (for example, because `NUXT_DATOCMS_CMA_TOKEN` isn't set), the error is logged and the **Published version** link falls back to the current URL. You still get both links, but the published one may 404 if the slug changed.
+- If the request fails (for example, because `NUXT_DATOCMS_READONLY_API_TOKEN` isn't set), the error is logged and the **Published version** link falls back to the current URL. You still get both links, but the published one may 404 if the slug changed.
 - Both links go through `recordToWebsiteRoute()` in [`lib/datocms/recordInfo.ts`](lib/datocms/recordInfo.ts). When you add a model there, its preview links handle the `updated` case without further changes.
 
 ## VS Code

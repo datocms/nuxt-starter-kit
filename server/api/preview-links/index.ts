@@ -69,7 +69,7 @@ export default eventHandler(async (event) => {
     if (url && item.meta.status === 'updated') {
       try {
         const client = buildClient({
-          apiToken: config.datocmsCmaToken,
+          apiToken: config.datocmsReadonlyApiToken,
           environment: environmentId,
         });
 
@@ -80,7 +80,7 @@ export default eventHandler(async (event) => {
         publishedUrl = await recordToWebsiteRoute(publishedItem, locale);
       } catch (error) {
         /**
-         * If the published version can't be fetched (e.g. missing CMA token),
+         * If the published version can't be fetched (e.g. missing API token),
          * fall back to the current URL instead of losing every preview link.
          */
         console.error(error);
